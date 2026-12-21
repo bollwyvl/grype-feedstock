@@ -9,6 +9,8 @@ Package license: Apache-2.0
 
 Summary: A vulnerability scanner for container images and filesystems
 
+Documentation: https://oss.anchore.com/docs/reference/grype/cli
+
 Current build status
 ====================
 
