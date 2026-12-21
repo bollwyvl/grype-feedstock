@@ -6,19 +6,17 @@ context:
   go_mod: github.com/anchore/grype
   go_cmd: ./cmd/grype
   go_build: go build -v -buildmode=pie -trimpath -modcacherw -ldflags="-X 'main.version=${{ version }}'"
+  # missing
   go_mod_mathutil: modernc.org/mathutil
   go_mod_xz: github.com/xi2/xz
   go_mod_magic: github.com/deitch/magic
   go_mod_attestation: github.com/in-toto/attestation
-  go_mod_spdx: github.com/spdx/tools-golang
-  go_mod_hcl: github.com/hashicorp/hcl
+  # combine all of them to split below
   license_ignores: ${{ go_mod }}
     ${{ go_mod_mathutil }}
     ${{ go_mod_xz }}
     ${{ go_mod_magic }}
     ${{ go_mod_attestation }}
-    ${{ go_mod_spdx }}
-    ${{ go_mod_hcl }}
 
 package:
   name: grype
@@ -28,6 +26,7 @@ source:
   - url: https://github.com/anchore/grype/archive/refs/tags/v${{ version }}.tar.gz
     sha256: 11e45594f73761fd4442fc9c147fa28845a06bd08c87c647cb33b3036062cbd4
     target_directory: ${{ go_mod }}
+  # missing
   - url: https://gitlab.com/cznic/mathutil/-/raw/b13e5b5643328f15fd2fcedc85f647f0d8f9180f/LICENSE  # v1.5.0
     sha256: bfa9bf72a72ca009fd62a8f84fca3dca67e51d93af96352723646599898b6cf5
     target_directory: library_licenses_manual/${{ go_mod_mathutil }}
@@ -40,12 +39,6 @@ source:
   - url: https://raw.githubusercontent.com/in-toto/attestation/refs/tags/v1.2.0/LICENSE
     sha256: b3a6ac899861c2c28a1abd5c7ea8733fefaed6938d730e099c42671386032aeb
     target_directory: library_licenses_manual/${{ go_mod_attestation }}
-  - url: https://raw.githubusercontent.com/spdx/tools-golang/refs/tags/v0.6.0-rc4/LICENSE.code
-    sha256: e914fb1f3927226e04b0438e0b541b3c6e3c65de4d64aa8f5cdaa803f05448fd
-    target_directory: library_licenses_manual/${{ go_mod_spdx }}
-  - url: https://raw.githubusercontent.com/hashicorp/hcl/refs/tags/v2.26.0/LICENSE
-    sha256: 86be27d5864873c2ffd121fbac5b54311691cc018480610e12cef6e4e660ebb3
-    target_directory: library_licenses_manual/${{ go_mod_hcl }}
 
 build:
   number: 0
